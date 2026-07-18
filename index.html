@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة المستر مختار الفيقي - Expert in English</title>
+    <!-- استدعاء خط Cairo وأيقونات FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+         :root {
+            --primary-color: #0b0c10;
+            --secondary-color: #c5a059;
+            --accent-color: #1f2833;
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-color: #1f2833;
+            --success-color: #2da44e;
+            --danger-color: #d9383a;
+        }
+        
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #1f2833);
+            color: #ffffff;
+            text-align: center;
+            padding: 40px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 5px solid var(--secondary-color);
+            animation: slideDown 0.8s ease-out;
+        }
+        
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+        }
+        
+        header p {
+            margin: 15px 0 0 0;
+            opacity: 0.9;
+            font-size: 1.2rem;
+        }
+        
+        .main-layout {
+            display: flex;
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+            gap: 30px;
+        }
+        
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            animation: fadeInRight 0.8s ease-out;
+        }
+        
+        .sidebar .tab-btn {
+            width: 100%;
+            background-color: #eae6df;
+            border: 2px solid transparent;
+            padding: 15px 20px;
+            font-size: 15px;
+            cursor: pointer;
+            border-radius: 12px;
+            font-weight: bold;
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+            text-align: right;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .sidebar .tab-btn.active,
+        .sidebar .tab-btn:hover {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            transform: translateX(-5px);
+            box-shadow: 0 5px 15px rgba(197, 160, 89, 0.2);
+        }
+        
+        .content-container {
+            flex: 1;
+            min-width: 0;
+            animation: opacityIn 1s ease-out;
+        }
+        
+        .bio-section {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            border-right: 8px solid var(--secondary-color);
+        }
+        
+        .bio-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--secondary-color);
+            transition: transform 0.5s ease;
+        }
+        
+        .bio-section:hover .bio-img {
+            transform: rotate(360deg);
+        }
+        
+        .bio-text h2 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 1.8rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .social-btn {
+            padding: 10px 18px;
+            border-radius: 8px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.3s, filter 0.3s;
+        }
+        
+        .social-btn:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.1);
+        }
+        
+        .facebook {
+            background-color: #1877f2;
+        }
+        
+        .tiktok {
+            background-color: #010101;
+        }
+        
+        .instagram {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+        
+        .whatsapp {
+            background-color: #25d366;
+        }
+        
+        .location-card {
+            background: linear-gradient(135deg, #111, #222);
+            color: #fff;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid var(--secondary-color);
+            margin-bottom: 30px;
+        }
+        
+        .tab-content {
+            display: none;
+            background: var(--card-bg);
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        .form-group {
+            margin-bottom: 22px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-family: 'Cairo';
+        }
+        
+        button.btn-submit {
+            background: linear-gradient(135deg, var(--primary-color), #222);
+            color: var(--secondary-color);
+            border: 1px solid var(--secondary-color);
+            padding: 15px 22px;
+            font-size: 17px;
+            cursor: pointer;
+            border-radius: 10px;
+            width: 100%;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        button.btn-submit:hover {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            font-size: 13px;
+        }
+        
+        th,
+        td {
+            padding: 10px 5px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+        
+        th {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            font-size: 12px;
+        }
+        
+        .months-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+            background: #fdfbf7;
+            padding: 5px;
+            border-radius: 8px;
+            border: 1px solid #eae6df;
+        }
+        
+        .month-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 10px;
+            font-weight: bold;
+        }
+        
+        .month-item input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            margin-top: 2px;
+            cursor: pointer;
+        }
+        
+        .lesson-card,
+        .game-item-card {
+            background: #f8f9fa;
+            border: 2px solid #eae6df;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-right: 6px solid var(--secondary-color);
+            transition: transform 0.3s;
+        }
+        
+        .game-item-card {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        
+        .game-options-btns {
+            display: flex;
+            gap: 10px;
+            margin-top: 5px;
+        }
+        
+        .game-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--primary-color);
+            background: #fff;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Cairo';
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        
+        .game-btn:hover {
+            background: var(--primary-color);
+            color: var(--secondary-color);
+        }
+        
+        .btn-watch {
+            background-color: #ff0000;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: 'Cairo';
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-action {
+            padding: 6px 8px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: 'Cairo';
+            font-size: 11px;
+            color: white;
+            margin: 2px;
+        }
+        
+        .btn-delete {
+            background-color: var(--danger-color);
+        }
+        
+        .btn-save {
+            background-color: var(--success-color);
+        }
+        
+        .btn-whatsapp-send {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background-color: #25d366;
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-whatsapp-send:hover {
+            background-color: #1ebd59;
+        }
+        /* ستايل نظام اختيار قوالب الشهادات البصري */
+        
+        .cert-selector-title {
+            margin-top: 25px;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-align: center;
+        }
+        
+        .cert-themes-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .theme-card {
+            border: 3px solid #eae6df;
+            border-radius: 10px;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            background: #fff;
+            text-align: center;
+            min-width: 120px;
+        }
+        
+        .theme-card:hover {
+            transform: translateY(-3px);
+        }
+        
+        .theme-card.active {
+            border-color: var(--secondary-color);
+            background: var(--primary-color);
+            color: var(--secondary-color);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+        /* قوالب الشهادات الثلاثة المتاحة */
+        
+        .certificate-box {
+            display: none;
+            padding: 50px 40px;
+            text-align: center;
+            margin-top: 15px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+        }
+        /* 1. الثيم الذهبي الملكي الأصلي */
+        
+        .cert-theme-gold {
+            background: #fffdf6;
+            border: 12px double var(--secondary-color);
+        }
+        
+        .cert-theme-gold h2 {
+            color: var(--secondary-color);
+        }
+        
+        .cert-theme-gold .student-name {
+            color: var(--primary-color);
+            border-bottom: 3px dashed var(--secondary-color);
+        }
+        /* 2. الثيم الفيروزي الحديث الساطع */
+        
+        .cert-theme-cyan {
+            background: #f0fbfc;
+            border: 12px double #008b8b;
+        }
+        
+        .cert-theme-cyan h2 {
+            color: #008b8b;
+        }
+        
+        .cert-theme-cyan .student-name {
+            color: #1f2833;
+            border-bottom: 3px dashed #008b8b;
+        }
+        /* 3. الثيم العنابي الكلاسيكي الفخم */
+        
+        .cert-theme-maroon {
+            background: #fffafd;
+            border: 12px double #800020;
+        }
+        
+        .cert-theme-maroon h2 {
+            color: #800020;
+        }
+        
+        .cert-theme-maroon .student-name {
+            color: #0b0c10;
+            border-bottom: 3px dashed #800020;
+        }
+        
+        .certificate-box::before {
+            content: "👑";
+            font-size: 50px;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .certificate-box h2 {
+            font-size: 2.5rem;
+            margin: 0 0 20px 0;
+        }
+        
+        .certificate-box .student-name {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 25px 0;
+            display: inline-block;
+            padding: 0 40px;
+        }
+        
+        .cert-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+            padding: 0 40px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes opacityIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .main-layout {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+            }
+            .sidebar .tab-btn {
+                text-align: center;
+                justify-content: center;
+            }
+            .bio-section {
+                flex-direction: column;
+                text-align: center;
+            }
+            .social-links {
+                justify-content: center;
+            }
+            .lesson-card {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+        
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #certificateContainer,
+            #certificateContainer * {
+                visibility: visible;
+            }
+            #certificateContainer {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+            .print-btn,
+            .cert-selector-title,
+            .cert-themes-container {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body oncontextmenu="return false;">
+
+    <header>
+        <h1>Mr. Mokhtar’s Platform منصة الأستاذ مختار</h1>
+        <p>✨ Learn English Easily - خبير اللغة الإنجليزية بشبراملس ✨</p>
+    </header>
+
+    <div class="main-layout">
+
+        <!-- الشريط الجانبي -->
+        <div class="sidebar">
+            <button class="tab-btn active" id="tab-student-view" onclick="openTab('student-view')"><i class="fa-solid fa-chart-simple"></i> تفوقي ودرجاتي (الطالب)</button>
+            <button class="tab-btn" id="tab-lessons-view" onclick="openTab('lessons-view')"><i class="fa-solid fa-tv"></i> المحاضرات الرقمية</button>
+            <button class="tab-btn" id="tab-games-view" onclick="openTab('games-view')"><i class="fa-solid fa-gamepad"></i> الألعاب والمسابقات</button>
+            <button class="tab-btn" id="tab-teacher-dash" onclick="openTab('teacher-dash')"><i class="fa-solid fa-lock"></i> لوحة تحكم المستر</button>
+        </div>
+
+        <!-- المحتوى الرئيسي -->
+        <div class="content-container">
+
+            <div class="bio-section">
+                <img src="WhatsApp Image 2026-07-18 at 1.23.17 AM.jpeg" alt="المستر مختار الفيقي" class="bio-img">
+                <div class="bio-text">
+                    <h2>Mr. Mokhtar Elfiky</h2>
+                    <p><strong>التخصص:</strong> Expert in English - خبير ورائد تدريس اللغة الإنجليزية للمراحل التعليمية المختلفة.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/1TENzFmySt/" target="_blank" class="social-btn facebook"><i class="fa-brands fa-facebook"></i> فيسبوك</a>
+                        <a href="https://tiktok.com/@mokhtarelfiky3979" target="_blank" class="social-btn tiktok"><i class="fa-brands fa-tiktok"></i> تيك توك</a>
+                        <a href="https://instagram.com/Mokhtar_elfiky" target="_blank" class="social-btn instagram"><i class="fa-brands fa-instagram"></i> إنستغرام</a>
+                        <a href="https://wa.me/201066521819" target="_blank" class="social-btn whatsapp"><i class="fa-brands fa-whatsapp"></i> واتساب المستر</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="location-card">
+                <h3>📍 المقر الرئيسي والوحيد: شبراملس</h3>
+                <p>📞 للتنسيق والاستفسار عبر السكرتارية: <strong>010665218119</strong></p>
+            </div>
+
+            <!-- 1. صفحة الطالب -->
+            <div id="student-view" class="tab-content active">
+                <h2>🔍 استعلام عن نتائج ومصاريف الطلاب</h2>
+                <div class="form-group">
+                    <input type="text" id="searchId" placeholder="أدخل كود الطالب الخاص بك هنا...">
+                </div>
+                <button onclick="searchStudentGrade()" class="btn-submit">عرض النتيجة والشهادة والوضع المالي</button>
+                <div id="studentResultArea"></div>
+
+                <!-- لوحة التحكم المرئية لاختيار الشهادة فورا للطلاب المتفوقين -->
+                <div id="certSelectorArea" style="display:none;">
+                    <p class="cert-selector-title">🎨 اختر مظهر وتصميم شهادتك الفخمة التي تفضلها للطباعة:</p>
+                    <div class="cert-themes-container">
+                        <div class="theme-card active" id="theme-gold-btn" onclick="changeCertTheme('gold')">👑 ذهبي ملكي</div>
+                        <div class="theme-card" id="theme-cyan-btn" onclick="changeCertTheme('cyan')">💎 فيروز مبهج</div>
+                        <div class="theme-card" id="theme-maroon-btn" onclick="changeCertTheme('maroon')">🍷 عنابي كلاسيك</div>
+                    </div>
+                </div>
+
+                <div id="certificateContainer" class="certificate-box cert-theme-gold">
+                    <h2>شــهادة تـقـديـر وتـفـوق</h2>
+                    <p>يتقدم خبير اللغة الإنجليزية</p>
+                    <h3 style="color: #0b0c10; font-size: 1.8rem; margin: 5px 0;">الأستاذ / مختار الفيقي</h3>
+                    <p>بخالص الشكر والتقدير والاعتزاز للطالب/ة:</p>
+                    <div class="student-name" id="certStudentName">...</div>
+                    <p id="certGradeText" style="font-weight: bold; margin: 5px 0;"></p>
+                    <p>وذلك لتميزه الأخلاقي وتفوقه الدراسي الباهر في مادة اللغة الإنجليزية هذا الشهر.</p>
+                    <div class="cert-footer">
+                        <span>توقيع المعلم: مختار الفيقي</span>
+                    </div>
+                    <br>
+                    <button onclick="window.print()" class="btn-submit print-btn" style="width: auto; padding: 10px 30px;">🖨️ طباعة الشهادة الفخمة</button>
+                </div>
+            </div>
+
+            <!-- 2. صفحة الفيديوهات للطلاب -->
+            <div id="lessons-view" class="tab-content">
+                <h2>📺 المحاضرات المتاحة مقسمة حسب الصفوف الدراسية</h2>
+                <div id="lessonsListArea">📂 لا توجد محاضرات مرفوعة حالياً.</div>
+            </div>
+
+            <!-- 3. الألعاب والمسابقات للطلاب حسب السنة -->
+            <div id="games-view" class="tab-content">
+                <h2>🎮 الألعاب اللغوية والمسابقات (English Games)</h2>
+                <div class="form-group">
+                    <label>اختر صفك الدراسي لعرض ألعابك ومسابقاتك الخاصة:</label>
+                    <select id="studentGameGradeSelect" onchange="displayGamesForStudents()">
+                        <option value="">-- اختر الصف الدراسي --</option>
+                        <option value="الصف السادس الابتدائي">الصف السادس الابتدائي</option>
+                        <option value="الصف الأول الإعدادي">الصف الأول الإعدادي</option>
+                        <option value="الصف الثاني الإعدادي">الصف الثاني الإعدادي</option>
+                        <option value="الصف الثالث الإعدادي">الصف الثالث الإعدادي</option>
+                        <option value="الصف الأول الثانوي">الصف الأول الثانوي</option>
+                        <option value="الصف الثاني الثانوي">الصف الثاني الثانوي</option>
+                        <option value="الصف الثالث الثانوي">الصف الثالث الثانوي</option>
+                    </select>
+                </div>
+                <hr>
+                <div id="gamesContainerArea">👉 يرجى اختيار الصف الدراسي أولاً لعرض الألعاب والأسئلة المفعلة لك من قبل المستر.</div>
+            </div>
+
+            <!-- 4. لوحة الإدارة للمعلم -->
+            <div id="teacher-dash" class="tab-content">
+                <!-- تم إلغاء القيود على التكست وحل مشكلة عدم قبول العربي تماماً -->
+                <div id="authArea" style="text-align: center; max-width: 400px; margin: 0 auto;">
+                    <h2>بوابة المستر السرية</h2>
+                    <input type="text" id="teacherPass" placeholder="أدخل كلمة المرور لدخول الإدارة (تدعم العربي)..."><br><br>
+                    <button onclick="checkPassword()" class="btn-submit">تسجيل الدخول</button>
+                </div>
+
+                <div id="teacherContent" style="display: none;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 20px;">
+                        <h2>🛠️ لوحة الإدارة الشاملة للمستر</h2>
+                        <button onclick="logoutTeacher()" style="background: var(--danger-color); color:white; border:none; padding:8px 15px; border-radius:5px; cursor:pointer; font-weight:bold; font-family:'Cairo';">🚪 تسجيل الخروج</button>
+                    </div>
+
+                    <!-- كارت إعدادات الأمان وتغيير الباسورد -->
+                    <div style="background: #fff6f6; padding: 20px; margin-bottom: 20px; border-radius:10px; border: 1px dashed var(--danger-color);">
+                        <h3><i class="fa-solid fa-shield-halved"></i> إعدادات الأمان (تغيير كلمة المرور):</h3>
+                        <div class="form-group">
+                            <input type="text" id="newPassInput" placeholder="أدخل كلمة المرور الجديدة الخاصة بك هنا...">
+                        </div>
+                        <button onclick="changeTeacherPassword()" class="btn-submit" style="background: linear-gradient(135deg, #222, #444); color: #fff; width: auto; padding: 10px 25px;">🔒 تحديث كلمة المرور</button>
+                    </div>
+
+                    <!-- كارت إضافة طالب -->
+                    <div style="background: #f9f9f9; padding: 20px; margin-bottom: 20px; border-radius:10px; border: 1px solid #c5a059;">
+                        <h3>👤 إضافة طالب جديد:</h3>
+                        <div class="form-group"><input type="text" id="newStudentName" placeholder="اسم الطالب بالكامل"></div>
+                        <div class="form-group"><input type="text" id="newStudentParentPhone" placeholder="رقم هاتف ولي الأمر (مثال: 010xxxxxxx)"></div>
+                        <div class="form-group">
+                            <select id="newStudentGrade">
+            <option value="الصف السادس الابتدائي">الصف السادس الابتدائي</option>
+            <option value="الصف الأول الإعدادي">الصف الأول الإعدادي</option>
+            <option value="الصف الثاني الإعدادي">الصف الثاني الإعدادي</option>
+            <option value="الصف الثالث الإعدادي">الصف الثالث الإعدادي</option>
+            <option value="الصف الأول الثانوي">الصف الأول الثانوي</option>
+            <option value="الصف الثاني الثانوي">الصف الثاني الثانوي</option>
+            <option value="الصف الثالث الثانوي">الصف الثالث الثانوي</option>
+        </select>
+                        </div>
+                        <!-- هنا تم تعديل الزر ليدعم الحفظ والربط بالواتساب -->
+                        <button onclick="addStudentByTeacher()" class="btn-submit" style="background: linear-gradient(135deg, #25d366, #075e54); color: white;"><i class="fa-brands fa-whatsapp"></i> حفظ الطالب وإرسال الكود للواتساب</button>
+                    </div>
+
+                    <!-- كارت إضافة محاضرة -->
+                    <div style="background: #f9f9f9; padding: 20px; margin-bottom: 20px; border-radius:10px; border: 1px solid #c5a059;">
+                        <h3>📺 رفع محاضرة جديدة:</h3>
+                        <div class="form-group"><input type="text" id="lessonTitle" placeholder="عنوان الدرس"></div>
+                        <div class="form-group"><input type="text" id="lessonUrl" placeholder="الصق رابط الفيديو من يوتيوب أو جوجل درايف"></div>
+                        <div class="form-group">
+                            <label>حدد السنة / المرحلة الدراسية المستهدفة:</label>
+                            <select id="lessonGrade">
+                                <option value="الصف السادس الابتدائي">الصف السادس الابتدائي</option>
+                                <option value="الصف الأول الإعدادي">الصف الأول الإعدادي</option>
+                                <option value="الصف الثاني الإعدادي">الصف الثاني الإعدادي</option>
+                                <option value="الصف الثالث الإعدادي">الصف الثالث الإعدادي</option>
+                                <option value="الصف الأول الثانوي">الصف الأول الثانوي</option>
+                                <option value="الصف الثاني الثانوي">الصف الثاني الثانوي</option>
+                                <option value="الصف الثالث الثانوي">الصف الثالث الثانوي</option>
+                            </select>
+                        </div>
+                        <button onclick="addLessonByTeacher()" class="btn-submit">نشر المحاضرة للمرحلة المحددة</button>
+                    </div>
+
+                    <!-- 🎮 كارت إضافة أسئلة وألعاب للمراحل الدراسية -->
+                    <div style="background: #fdfbf7; padding: 20px; margin-bottom: 20px; border-radius:10px; border: 2px solid var(--secondary-color);">
+                        <h3>🎮 إضافة أسئلة وألعاب للمراحل الدراسية:</h3>
+                        <div class="form-group">
+                            <label>حدد السنة الدراسية المستهدفة للعبة:</label>
+                            <select id="gameGrade">
+                                <option value="الصف السادس الابتدائي">الصف السادس الابتدائي</option>
+                                <option value="الصف الأول الإعدادي">الصف الأول الإعدادي</option>
+                                <option value="الصف الثاني الإعدادي">الصف الثاني الإعدادي</option>
+                                <option value="الصف الثالث الإعدادي">الصف الثالث الإعدادي</option>
+                                <option value="الصف الأول الثانوي">الصف الأول الثانوي</option>
+                                <option value="الصف الثاني الثانوي">الصف الثاني الثانوي</option>
+                                <option value="الصف الثالث الثانوي">الصف الثالث الثانوي</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="gameQuestion" placeholder="اكتب السؤال هنا (مثال: ما هو الماضي من الفعل Go؟)">
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="gameCorrectAnswer" placeholder="الخيار الأول (الإجابة الصحيحة)">
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="gameWrongAnswer" placeholder="الخيار الثاني (الإجابة الخاطئة)">
+                        </div>
+                        <button onclick="addGameByTeacher()" class="btn-submit" style="background: var(--accent-color); color: var(--secondary-color);">🎯 نشر اللعبة للسنة المحددة</button>
+                    </div>
+
+                    <!-- التحكم بالفيديوهات المنشورة -->
+                    <h3>🎬 التحكم بالفيديوهات المنشورة:</h3>
+                    <div style="overflow-x: auto; margin-bottom: 30px;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>عنوان الدرس</th>
+                                    <th>السنة الدراسية</th>
+                                    <th>رابط الفيديو</th>
+                                    <th>إجراءات الإدارة</th>
+                                </tr>
+                            </thead>
+                            <tbody id="lessonsTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- التحكم بالألعاب والمسابقات -->
+                    <h3>🎮 التحكم بالألعاب والأسئلة المنشورة:</h3>
+                    <div style="overflow-x: auto; margin-bottom: 30px;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>السؤال / اللعبة</th>
+                                    <th>السنة الدراسية</th>
+                                    <th>الإجابة الصحيحة</th>
+                                    <th>إجراءات الإدارة</th>
+                                </tr>
+                            </thead>
+                            <tbody id="gamesTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- إدارة الطلاب -->
+                    <h3>📊 قوائم الطلاب، الدرجات، والمصاريف السنوية (12 شهر):</h3>
+                    <div style="overflow-x: auto;">
+                        <table id="studentsTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>الاسم والمرحلة</th>
+                                    <th>هاتف ولي الأمر</th>
+                                    <th>الدرجة والغياب</th>
+                                    <th>المصاريف الشهرية (12 شهر كاملة)</th>
+                                    <th>ملاحظات</th>
+                                    <th>إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const monthNames = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+        const availableGrades = [
+            "الصف السادس الابتدائي",
+            "الصف الأول الإعدادي",
+            "الصف الثاني الإعدادي",
+            "الصف الثالث الإعدادي",
+            "الصف الأول الثانوي",
+            "الصف الثاني الثانوي",
+            "الصف الثالث الثانوي"
+        ];
+
+        let currentPassword = localStorage.getItem('teacher_password') || "مختار2026";
+        let students = JSON.parse(localStorage.getItem('students_data')) || [];
+        let lessons = JSON.parse(localStorage.getItem('lessons_data')) || [];
+        let games = JSON.parse(localStorage.getItem('games_data')) || [];
+
+        function openTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            document.getElementById('tab-' + tabId).classList.add('active');
+
+            if (tabId === 'lessons-view') {
+                displayLessonsForStudents();
+            }
+            if (tabId === 'games-view') {
+                displayGamesForStudents();
+            }
+        }
+
+        function checkPassword() {
+            const enteredPass = document.getElementById('teacherPass').value.trim();
+            if (enteredPass === currentPassword) {
+                document.getElementById('authArea').style.display = 'none';
+                document.getElementById('teacherContent').style.display = 'block';
+                loadStudents();
+                loadLessonsTable();
+                loadGamesTable();
+            } else {
+                alert("كلمة المرور خاطئة!");
+            }
+        }
+
+        function changeTeacherPassword() {
+            const newPass = document.getElementById('newPassInput').value.trim();
+            if (!newPass) return alert("الرجاء كتابة كلمة مرور جديدة صالحة!");
+            if (newPass.length < 4) return alert("يجب أن تكون كلمة المرور مكونة من 4 رموز أو أكثر لأمان الحساب.");
+            localStorage.setItem('teacher_password', newPass);
+            currentPassword = newPass;
+            alert("🔒 تم تحديث كلمة المرور السرية للمنصة بنجاح!");
+            document.getElementById('newPassInput').value = '';
+        }
+
+        function logoutTeacher() {
+            document.getElementById('teacherPass').value = '';
+            document.getElementById('teacherContent').style.display = 'none';
+            document.getElementById('authArea').style.display = 'block';
+        }
+
+        // ------------------ إدارة الطلاب وتعديلهم ------------------
+        function addStudentByTeacher() {
+            const name = document.getElementById('newStudentName').value.trim();
+            let phone = document.getElementById('newStudentParentPhone').value.trim();
+            const grade = document.getElementById('newStudentGrade').value;
+            if (!name || !phone) return alert("الرجاء إدخال اسم الطالب ورقم الهاتف!");
+
+            const id = "ME-" + (1000 + students.length + 1);
+            let initialPayments = Array(12).fill(false);
+
+            students.push({
+                id,
+                name,
+                phone,
+                grade,
+                score: "100",
+                attendance: "0",
+                feedback: "ممتاز ومتفوق",
+                payments: initialPayments
+            });
+            localStorage.setItem('students_data', JSON.stringify(students));
+            alert(`تم الحفظ بنجاح! كود الطالب هو: ${id}`);
+            document.getElementById('newStudentName').value = '';
+            document.getElementById('newStudentParentPhone').value = '';
+            loadStudents();
+        }
+
+        function loadStudents() {
+            const tbody = document.getElementById('studentsTableBody');
+            tbody.innerHTML = "";
+            students.forEach((s, index) => {
+                        if (!s.payments || s.payments.length < 12) {
+                            s.payments = Array(12).fill(false);
+                        }
+
+                        let monthsCheckboxesHtml = "";
+                        monthNames.forEach((mName, mIdx) => {
+                            let isChecked = s.payments[mIdx] ? "checked" : "";
+                            monthsCheckboxesHtml += `
+                        <div class="month-item">
+                            <span>${mName}</span>
+                            <input type="checkbox" id="pay-${index}-${mIdx}" ${isChecked}>
+                        </div>
+                    `;
+                        });
+
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                    <td style="font-weight:bold; color:var(--secondary-color);">${s.id}</td>
+                    <td style="text-align:right;">
+                        <input type="text" id="name-${index}" value="${s.name}" style="padding:6px; font-size:13px; font-weight:bold; margin-bottom:4px;"><br>
+                        <select id="grade-${index}" style="padding:4px; font-size:11px;">
+                            ${availableGrades.map(g => `<option value="${g}" ${g===s.grade?'selected':''}>${g}</option>`).join('')}
+                        </select>
+                    </td>
+                    <td><input type="text" id="phone-${index}" value="${s.phone}" style="padding:6px; font-size:12px; width:110px;"></td>
+                    <td>
+                        شاملة الشهر: <input type="text" id="score-${index}" value="${s.score || '100'}" style="padding:4px; width:45px; text-align:center; font-weight:bold;"><br>
+                        الغياب: <input type="text" id="attend-${index}" value="${s.attendance || '0'}" style="padding:4px; width:45px; text-align:center;">
+                    </td>
+                    <td>
+                        <div class="months-container">${monthsCheckboxesHtml}</div>
+                    </td>
+                    <td><textarea id="feed-${index}" style="padding:5px; font-size:11px; width:100px; height:60px; resize:none;">${s.feedback || ''}</textarea></td>
+                    <td>
+                        <button onclick="saveStudentRow(${index})" class="btn-action btn-save"><i class="fa-solid fa-floppy-disk"></i> حفظ</button><br>
+                        <button onclick="deleteStudentRow(${index})" class="btn-action btn-delete"><i class="fa-solid fa-trash"></i> حذف</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function saveStudentRow(index) {
+            students[index].name = document.getElementById(`name-${index}`).value.trim();
+            students[index].grade = document.getElementById(`grade-${index}`).value;
+            students[index].phone = document.getElementById(`phone-${index}`).value.trim();
+            students[index].score = document.getElementById(`score-${index}`).value.trim();
+            students[index].attendance = document.getElementById(`attend-${index}`).value.trim();
+            students[index].feedback = document.getElementById(`feed-${index}`).value.trim();
+
+            for (let mIdx = 0; mIdx < 12; mIdx++) {
+                students[index].payments[mIdx] = document.getElementById(`pay-${index}-${mIdx}`).checked;
+            }
+
+            localStorage.setItem('students_data', JSON.stringify(students));
+            alert("💾 تم تحديث بيانات وحسابات الطالب بنجاح!");
+            loadStudents();
+        }
+
+        function deleteStudentRow(index) {
+            if (confirm("هل أنت متأكد تماماً من حذف هذا الطالب نهائياً من قاعدة البيانات والمنصة؟")) {
+                students.splice(index, 1);
+                localStorage.setItem('students_data', JSON.stringify(students));
+                loadStudents();
+            }
+        }
+
+        // ------------------ إدارة الفيديوهات والمحاضرات ------------------
+        function addLessonByTeacher() {
+            const title = document.getElementById('lessonTitle').value.trim();
+            const url = document.getElementById('lessonUrl').value.trim();
+            const grade = document.getElementById('lessonGrade').value;
+
+            if (!title || !url) return alert("الرجاء إدخال عنوان المحاضرة ورابط الفيديو!");
+
+            lessons.push({ title, url, grade });
+            localStorage.setItem('lessons_data', JSON.stringify(lessons));
+            alert("📺 تم نشر المحاضرة بنجاح للمرحلة المختارة!");
+            document.getElementById('lessonTitle').value = '';
+            document.getElementById('lessonUrl').value = '';
+            loadLessonsTable();
+        }
+
+        function loadLessonsTable() {
+            const tbody = document.getElementById('lessonsTableBody');
+            tbody.innerHTML = "";
+            lessons.forEach((l, idx) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td style="text-align:right; font-weight:bold;">${l.title}</td>
+                    <td><span style="background:#eae6df; padding:3px 8px; border-radius:5px; font-size:11px;">${l.grade}</span></td>
+                    <td><a href="${l.url}" target="_blank" style="font-size:11px; color:#ff0000; font-weight:bold;">🔗 فتح الرابط الأصلي</a></td>
+                    <td><button onclick="deleteLesson(${idx})" class="btn-action btn-delete">حذف</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function deleteLesson(idx) {
+            if(confirm("هل تود حذف هذه المحاضرة؟")) {
+                lessons.splice(idx, 1);
+                localStorage.setItem('lessons_data', JSON.stringify(lessons));
+                loadLessonsTable();
+            }
+        }
+
+        function displayLessonsForStudents() {
+            const area = document.getElementById('lessonsListArea');
+            if (lessons.length === 0) {
+                area.innerHTML = "📂 لا توجد محاضرات مرفوعة حالياً.";
+                return;
+            }
+
+            let sorted = {};
+            availableGrades.forEach(g => sorted[g] = []);
+            lessons.forEach(l => { if (sorted[l.grade]) sorted[l.grade].push(l); });
+
+            let html = "";
+            availableGrades.forEach(grade => {
+                if (sorted[grade].length > 0) {
+                    html += `<h3 style="color:var(--primary-color); border-bottom:2px solid var(--secondary-color); padding-bottom:6px; margin-top:25px;"><i class="fa-solid fa-folder-open"></i> ${grade}:</h3>`;
+                    sorted[grade].forEach(l => {
+                        html += `
+                            <div class="lesson-card">
+                                <div style="font-weight:bold; font-size:16px; color:var(--text-color);"><i class="fa-regular fa-circle-play" style="color:var(--secondary-color); margin-left:6px;"></i> ${l.title}</div>
+                                <a href="${l.url}" target="_blank" class="btn-watch"><i class="fa-brands fa-youtube"></i> مشاهدة الشرح الآن</a>
+                            </div>
+                        `;
+                    });
+                }
+            });
+
+            area.innerHTML = html || "📂 لا توجد محاضرات مرفوعة حالياً.";
+        }
+
+        // ------------------ إدارة الألعاب والمسابقات ------------------
+        function addGameByTeacher() {
+            const question = document.getElementById('gameQuestion').value.trim();
+            const correct = document.getElementById('gameCorrectAnswer').value.trim();
+            const wrong = document.getElementById('gameWrongAnswer').value.trim();
+            const grade = document.getElementById('gameGrade').value;
+
+            if (!question || !correct || !wrong) {
+                return alert("الرجاء كتابة السؤال والإجابة الصحيحة والإجابة الخاطئة!");
+            }
+
+            games.push({ question, correct, wrong, grade });
+            localStorage.setItem('games_data', JSON.stringify(games));
+            alert("🎯 تم نشر اللعبة والمسابقة للمرحلة المحددة بنجاح!");
+            
+            document.getElementById('gameQuestion').value = '';
+            document.getElementById('gameCorrectAnswer').value = '';
+            document.getElementById('gameWrongAnswer').value = '';
+            loadGamesTable();
+        }
+
+        function loadGamesTable() {
+            const tbody = document.getElementById('gamesTableBody');
+            tbody.innerHTML = "";
+            games.forEach((g, idx) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td style="text-align:right; font-weight:bold;">${g.question}</td>
+                    <td><span style="background:#eae6df; padding:3px 8px; border-radius:5px; font-size:11px;">${g.grade}</span></td>
+                    <td style="color:var(--success-color); font-weight:bold;">${g.correct}</td>
+                    <td><button onclick="deleteGame(${idx})" class="btn-action btn-delete">حذف</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function deleteGame(idx) {
+            if (confirm("هل تود حذف هذا السؤال/اللعبة؟")) {
+                games.splice(idx, 1);
+                localStorage.setItem('games_data', JSON.stringify(games));
+                loadGamesTable();
+            }
+        }
+
+        function displayGamesForStudents() {
+            const selectedGrade = document.getElementById('studentGameGradeSelect').value;
+            const container = document.getElementById('gamesContainerArea');
+
+            if (!selectedGrade) {
+                container.innerHTML = "👉 يرجى اختيار الصف الدراسي أولاً لعرض الألعاب والأسئلة المفعلة لك من قبل المستر.";
+                return;
+            }
+
+            const filteredGames = games.filter(g => g.grade === selectedGrade);
+
+            if (filteredGames.length === 0) {
+                container.innerHTML = `<div>☕ لا توجد مسابقات أو ألعاب تفاعلية منشورة حالياً لـ <strong>${selectedGrade}</strong>. انتظر تحديثات المستر!</div>`;
+                return;
+            }
+
+            let html = `<h3>🎈 ألعاب ومسابقات تفاعلية لـ (${selectedGrade}):</h3>`;
+            filteredGames.forEach((g, idx) => {
+                let options = [g.correct, g.wrong];
+                if (Math.random() > 0.5) { options = [g.wrong, g.correct]; }
+
+                html += `
+                    <div class="game-item-card" id="game-card-${idx}">
+                        <div style="font-weight:bold; font-size:16px; color:var(--primary-color);">
+                            <span style="color:var(--secondary-color); margin-left:5px;">سؤال ${idx+1}:</span> ${g.question}
+                        </div>
+                        <div class="game-options-btns">
+                            <button class="game-btn" onclick="checkGameAnswer('${g.correct}', '${options[0]}', ${idx})">${options[0]}</button>
+                            <button class="game-btn" onclick="checkGameAnswer('${g.correct}', '${options[1]}', ${idx})">${options[1]}</button>
+                        </div>
+                        <div id="game-feedback-${idx}" style="font-weight:bold; font-size:14px; margin-top:5px;"></div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function checkGameAnswer(correctAnswer, selectedAnswer, idx) {
+            const feedbackArea = document.getElementById(`game-feedback-${idx}`);
+            if (selectedAnswer === correctAnswer) {
+                feedbackArea.innerHTML = "🎉 إجابة ممتازة وصحيحة! أحسنت يا بطل! 🌟";
+                feedbackArea.style.color = "var(--success-color)";
+            } else {
+                feedbackArea.innerHTML = `❌ إجابة خاطئة! فكر مجدداً، الإجابة الصحيحة هي: (${correctAnswer})`;
+                feedbackArea.style.color = "var(--danger-color)";
+            }
+        }
+
+        // ------------------ تبديل ثيمات الشهادات بصرياً ------------------
+        function changeCertTheme(themeName) {
+            const certBox = document.getElementById('certificateContainer');
+            
+            // إزالة كافة الكلاسات القديمة للثيمات
+            certBox.classList.remove('cert-theme-gold', 'cert-theme-cyan', 'cert-theme-maroon');
+            document.querySelectorAll('.theme-card').forEach(card => card.classList.remove('active'));
+
+            if (themeName === 'gold') {
+                certBox.classList.add('cert-theme-gold');
+                document.getElementById('theme-gold-btn').classList.add('active');
+            } else if (themeName === 'cyan') {
+                certBox.classList.add('cert-theme-cyan');
+                document.getElementById('theme-cyan-btn').classList.add('active');
+            } else if (themeName === 'maroon') {
+                certBox.classList.add('cert-theme-maroon');
+                document.getElementById('theme-maroon-btn').classList.add('active');
+            }
+        }
+
+        // ------------------ استعلام الطلاب (النتائج والشهادات) ------------------
+        function searchStudentGrade() {
+            const code = document.getElementById('searchId').value.trim().toUpperCase();
+            const resultArea = document.getElementById('studentResultArea');
+            const certBox = document.getElementById('certificateContainer');
+            const certSelector = document.getElementById('certSelectorArea');
+
+            resultArea.innerHTML = "";
+            certBox.style.display = "none";
+            certSelector.style.display = "none";
+
+            if (!code) return alert("الرجاء كتابة كود الطالب أولاً!");
+
+            const s = students.find(item => item.id.toUpperCase() === code);
+
+            if (!s) {
+                resultArea.innerHTML = `<div style="background:#fff6f6; border:1px solid var(--danger-color); padding:15px; border-radius:10px; color:var(--danger-color); font-weight:bold; margin-top:20px; text-align:center;">❌ عذراً، كود الطالب غير مسجل بالمنصة! يرجى مراجعة السكرتارية فوراً.</div>`;
+                return;
+            }
+
+            if (!s.payments || s.payments.length < 12) { s.payments = Array(12).fill(false); }
+
+            let paidMonths = [], unpaidMonths = [];
+            s.payments.forEach((p, i) => { if (p) paidMonths.push(monthNames[i]); else unpaidMonths.push(monthNames[i]); });
+            let paidStr = paidMonths.length > 0 ? paidMonths.join('، ') : "لا يوجد";
+            let unpaidStr = unpaidMonths.length > 0 ? unpaidMonths.join('، ') : "تم سداد العام كاملاً";
+
+            let scoreNum = parseInt(s.score) || 0;
+
+            let financialStatusHtml = "";
+            if (unpaidMonths.length > 0) {
+                financialStatusHtml = `<span style="color:var(--danger-color); font-weight:bold;">⚠️ متأخرات مطلوب سدادها لشهر: (${unpaidStr})</span>`;
+            } else {
+                financialStatusHtml = `<span style="color:var(--success-color); font-weight:bold;">✅ مبروك! الوضع المالي سليم وتم سداد العام كاملاً.</span>`;
+            }
+
+            // تنظيف وتجهيز رقم الهاتف لإرساله مباشرة في رابط واتساب المخصص لولي الأمر
+            let cleanPhone = s.phone.replace(/\D/g, '');
+            if(cleanPhone.startsWith('01')) { cleanPhone = '2' + cleanPhone; }
+
+            let messageText = `السلام عليكم يا فندم، بخصوص تقرير الطالب / ${s.name} في مادة اللغة الإنجليزية مع المستر مختار الفيقي:\nالدرجة: ${s.score || '100'}%\nالغياب: ${s.attendance || '0'} أيام\nالتقييم: ${s.feedback || 'ممتاز'}\nالشهور المتبقية للمصاريف: ${unpaidStr}`;
+            let whatsappUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(messageText)}`;
+
+            let resultHtml = `
+                <div style="background:#fff; border:2px solid var(--secondary-color); padding:25px; border-radius:15px; margin-top:25px; border-right:8px solid var(--primary-color);">
+                    <h3 style="margin-top:0; color:var(--primary-color); font-size:1.4rem;">👋 أهلاً بك يا بطل: <span style="color:var(--secondary-color);">${s.name}</span></h3>
+                    <p>📚 <strong>الصف الدراسي:</strong> ${s.grade}</p>
+                    <hr style="opacity:0.2;">
+                    <p style="font-size:16px;">📊 <strong>الدرجة الشاملة للشهر الحالي:</strong> <span style="font-size:22px; color:var(--success-color); font-weight:bold;">${s.score || '100'}%</span></p>
+                    <p>❌ <strong>عدد أيام الغياب المسجلة:</strong> <span style="color:var(--danger-color); font-weight:bold;">${s.attendance || '0'} أيام</span></p>
+                    <p>💬 <strong>رأي وتقييم المستر مختار فيك:</strong> <span style="background:#fdfbf7; padding:4px 10px; border-radius:5px; font-weight:bold; color:var(--secondary-color); border:1px dashed #c5a059;">${s.feedback || 'ممتاز'}</span></p>
+                    <hr style="opacity:0.2;">
+                    <h4 style="margin-bottom:8px; color:var(--primary-color);"><i class="fa-solid fa-wallet"></i> كشف الحساب والوضع المالي والاشتراكات السنوية:</h4>
+                    <p>🟢 <strong>الشهور المسددة:</strong> [ ${paidStr} ]</p>
+                    <p>🔴 <strong>الشهور غير المسددة:</strong> [ ${unpaidStr} ]</p>
+                    <p style="background:#f8f9fa; padding:10px; border-radius:8px; font-size:14px;">ℹ️ <strong>حالة السداد الحالية:</strong> ${financialStatusHtml}</p>
+                    
+                    <div style="margin-top:20px;">
+                        <a href="${whatsappUrl}" target="_blank" class="btn-whatsapp-send">
+                            <i class="fa-brands fa-whatsapp"></i> إرسال التقرير والدرجة لولي الأمر فوراً عبر واتساب (${s.phone})
+                        </a>
+                    </div>
+                </div>
+            `;
+
+            resultArea.innerHTML = resultHtml;
+
+            // تفعيل الشهادات واختيار القوالب إذا كانت الدرجة 90 فما فوق
+            if (scoreNum >= 90) {
+                document.getElementById('certStudentName').innerText = s.name;
+                document.getElementById('certGradeText').innerText = `بدرجة باهرة بلغت: ${s.score}% (${s.grade})`;
+                certSelector.style.display = "block";
+                certBox.style.display = "block";
+                changeCertTheme('gold'); // التثبيت التلقائي على القالب الذهبي أولاً
+            }
+        }
+    </script>
+</body>
+
+</html>
